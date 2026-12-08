@@ -99,13 +99,10 @@ int main(void)
   MX_TIM2_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
   UB_VGA_FillScreen(VGA_COL_WHITE);
-  UB_VGA_SetPixel(10,10,10);
-  UB_VGA_SetPixel(0,0,0x00);
-  UB_VGA_SetPixel(319,0,0x00);
 
   int i;
 
@@ -141,6 +138,8 @@ int main(void)
 		  // When finished reset the flag
 		  input.command_execute_flag = FALSE;
 	  }
+
+    UB_VGA_FillScreen(VGA_COL_RED);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
