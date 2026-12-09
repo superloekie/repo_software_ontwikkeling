@@ -23,6 +23,7 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "../L_Layer/Logic.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -73,7 +74,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+char command[] = "lijn,10,20,100,150,rood,2";
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -131,6 +132,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
 	  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
@@ -144,6 +146,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    logic_verwerken(command);
   }
   /* USER CODE END 3 */
 }

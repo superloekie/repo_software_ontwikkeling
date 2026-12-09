@@ -10,6 +10,9 @@
 // input_data.kleur = RED;
 // input_data.dikte = 2;
 
+void logic_verwerken(char *command);
+
+
 enum input_type
 {
     LIJN = 0,
@@ -28,17 +31,50 @@ struct input_vars
 {
     enum input_type type;
 
-    int x0;
-    int y0;
-    int x1;
-    int y1;
+    // Lijn
+    int x;
+    int y;
+    int x2;
+    int y2;
+    int dikte;
 
+    // Rechthoek
+    int x_lup;
+    int y_lup;
     int breedte;
     int hoogte;
+    int gevuld;
+
+    // Tekst
+    int fontnaam;
+    int fontgrootte;
+    int fontstijl;
+
+    // Bitmap
+    int nr;
+
+    // Clearscherm
+    int kleur;
+
+    // Wacht
+    int msecs;
+
+    // Herhaal
+    int aantal;
+    int hoevaak;
+
+    // Cirkel
     int radius;
 
-    int kleur;
-    int dikte;
-    int gevuld;
+    // Figuur
+    int x1;
+    int y1;
+    int x3;
+    int y3;
+    int x4;
+    int y4;
+    int x5;
+    int y5;
 };
-struct input_vars input_data;
+
+extern struct input_vars input_data;

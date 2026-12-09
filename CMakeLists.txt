@@ -45,6 +45,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    Core/L_Layer/Logic.c
     # Toegevoegd om error te voorkomen dat de stm32_ub_vga_screen.c niet gevonden kan worden
     Core/ub_lib/stm32_ub_vga_screen.c
 )
