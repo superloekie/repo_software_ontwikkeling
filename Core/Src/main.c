@@ -20,9 +20,11 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "stm32_ub_vga_screen.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "API_layer.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -134,12 +136,12 @@ int main(void)
 		  printf("yes\n");
 		  colorTest = ~colorTest; // Toggle screen color
 		  UB_VGA_FillScreen(colorTest);
-
 		  // When finished reset the flag
 		  input.command_execute_flag = FALSE;
 	  }
 
     UB_VGA_FillScreen(VGA_COL_RED);
+    API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
