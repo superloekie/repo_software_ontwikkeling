@@ -22,8 +22,13 @@ int API_draw_text 	    (int x_lup, int y_lup, int color, char *text, char *fontn
     return 0;
 }
 
-// Deze functie is gebaseerd op het Bresenham's lijn algoritme, dat een efficiënte manier biedt om lijnen te tekenen op een raster (zoals een computerscherm) door alleen gehele getallen te gebruiken. 
-// Het algoritme bepaalt welke pixels het dichtst bij de theoretische lijn liggen en activeert die pixels om een visueel representatieve lijn te creëren.  
+// Deze functie is gebaseerd op het Bresenham's lijn algoritme, 
+// dat een efficiënte manier biedt om lijnen te tekenen op een raster (zoals een computerscherm) door alleen gehele getallen te gebruiken. 
+// Het algoritme bepaalt welke pixels het dichtst bij de theoretische lijn liggen en activeert die pixels om een visueel representatieve lijn
+//  te creëren.
+// Voor het creëren van deze functie heb ik gebruik gemaakt van de volgende bron: NoBS code: Bresenham's Line Algorithm Explained Step by Step (13 september 2024)  
+// De link voor deze video is: https://youtu.be/CceepU1vIKo?si=rTzGgzhQHO9J5JWD
+
 int API_draw_line(int x_1, int y_1, int x_2, int y_2,
                   int color, int weight, int reserved)
 {
@@ -115,8 +120,53 @@ int API_repeat_commands	(int nr_previous_commands, int iterations, int reserved)
     return 0;
 }  
 
-int API_draw_circle 	(int x, int y, int radius, int color, int reserved)
+//  Deze functie maakt het mogelijk om een cirkel te tekenne op het scherm door middel van het Midpoint cirkle algoritme. 
+//  Het algoritme gebruikt een beslissingsparameter om te bepalen welke pixels het dichtst bij de theoretische cirkel liggen en activeert die pixels om een visueel representatieve cirkel te creëren.
+//  Ik heb voor het maken van deze cirkel de volgende bron gebruikt: NoBS code: The Midpoint Circle Algorithm Explained Step by Step (13 september 2024)
+//  De link voor deze video is: https://youtu.be/hpiILbMkF9w?si=7fz7CXO7fgaEfPGb
+
+int API_draw_circle 	(int x, int y, int radius, int color, int filled)
 {
+    int x_border = 0;
+    int y_border = -radius;
+    // decision parameter, used to determine when to change the y-coordinate while drawing the circle
+    // Er wordt gekeken naar de "midpoint", dit is het punt dat tussen twee mogelijke Y-waarden voor de pixel op de cirkel ligt.
+    // Hierbij wordt gekeken of dit punt binnen of buiten de cirkel ligt. Als het binnen de cirkel ligt, wordt de y-waarde niet aangepast, maar als het buiten de cirkel ligt, wordt de y-waarde aangepast om dichter bij de cirkel te komen.
+    int p = -radius;
+
+    while (x_border < y_border){
+        if (p > 0) { 
+            y_border++;
+            p += 2*(x_border+y_border)+1;
+        }
+        else {
+            p += 2*x_border+1;
+        }
+        //Hier is te zien dat er 8 verschillende pixels worden getekend voor elke berekening van de x- en y-coördinaten, dit is omdat een cirkel symmetrisch is in alle acht octanten.
+        UB_VGA_SetPixel(x+x_border, y+y_border, color);
+        UB_VGA_SetPixel(x-x_border, y+y_border, color);
+        UB_VGA_SetPixel(x+x_border, y-y_border, color);
+        UB_VGA_SetPixel(x-x_border, y-y_border, color);
+        // De volgende vier pixels zijn de spiegelbeelden van de eerste vier pixels, maar dan met de x- en y-coördinaten omgewisseld. Je spiegelt dus het beeld.
+        UB_VGA_SetPixel(x+y_border, y+x_border, color);
+        UB_VGA_SetPixel(x-y_border, y+x_border, color);
+        UB_VGA_SetPixel(x+y_border, y-x_border, color);
+        UB_VGA_SetPixel(x-y_border, y-x_border, color);
+
+        // Functie om de cirkel in te vullen als de parameter "filled" groter is dan 0.
+        if (filled > 0) {
+        // De breedte van de cirkel van border tot border berekenen.
+        int fill_length = -2 * y_border + 1;
+        for (int i = 0; i < fill_length; i++) {
+            UB_VGA_SetPixel(x + x_border, y + y_border + i, color);
+            UB_VGA_SetPixel(x - x_border, y + y_border + i, color);
+            }
+        }
+        // hoog de X-coördinaat op voor de volgende iteratie van de while-lus(dit is niet de center_x die we meegegeven hebben, maar de x-coördinaat van de rand van de cirkel die we aan het tekenen zijn)
+        x_border++;
+
+    }
+
     return 0;
 }
 
