@@ -140,8 +140,9 @@ int main(void)
 		  input.command_execute_flag = FALSE;
 	  }
 
-    UB_VGA_FillScreen(VGA_COL_RED);
-    API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
+    ///UB_VGA_FillScreen(VGA_COL_RED);
+    //API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
+    API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
