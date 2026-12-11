@@ -142,7 +142,8 @@ int main(void)
 
     ///UB_VGA_FillScreen(VGA_COL_RED);
     //API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
-    API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
+    //API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
+    API_draw_rectangle 	(50, 50, 100, 100, VGA_COL_BLACK, 1, 0, 0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

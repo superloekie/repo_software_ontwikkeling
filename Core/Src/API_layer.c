@@ -84,7 +84,7 @@ int API_draw_line(int x_1, int y_1, int x_2, int y_2,
 }
 
 
-int API_draw_rectangle 	(int x, int y, int width, int height, int color, int filled, int reserved, int reserved2); // e.g.: weight, bordercolor
+int API_draw_rectangle 	(int x, int y, int width, int height, int color, int filled, int reserved, int reserved2) // e.g.: weight, bordercolor
 {
     // Geschreven met uitgangspunt dat de x en y linksboven van de rechthoek zijn, en dat de breedte en hoogte positief zijn.
     (void)reserved;  // momenteel niet gebruikt
@@ -96,7 +96,24 @@ int API_draw_rectangle 	(int x, int y, int width, int height, int color, int fil
     int start_y = y;
     int end_y = y + height - 1;
 
-
+    if (filled) {
+        // Als de rechthoek gevuld moet zijn, loop door alle pixels binnen de rechthoek en teken ze
+        for (int py = start_y; py <= end_y; py++) {
+            for (int px = start_x; px <= end_x; px++) {
+                UB_VGA_SetPixel((uint16_t)px, (uint16_t)py, (uint8_t)color);
+            }
+        }
+    } else {
+        // Als de rechthoek niet gevuld moet zijn, teken alleen de randen
+        for (int px = start_x; px <= end_x; px++) {
+            UB_VGA_SetPixel((uint16_t)px, (uint16_t)start_y, (uint8_t)color); // bovenrand
+            UB_VGA_SetPixel((uint16_t)px, (uint16_t)end_y, (uint8_t)color);   // onderrand
+        }
+        for (int py = start_y; py <= end_y; py++) {
+            UB_VGA_SetPixel((uint16_t)start_x, (uint16_t)py, (uint8_t)color); // linkerrand
+            UB_VGA_SetPixel((uint16_t)end_x, (uint16_t)py, (uint8_t)color);   // rechterrand
+        }
+    }
      return 0;
 }
 
