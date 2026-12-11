@@ -9,21 +9,21 @@ struct input_vars input_data;
 
 
 //Vergelijkt of de opgegeven kleur overeenkomt met de verwachting en zet het om naar een verwacht voormaat.
-int kleur_omzetten(char *kleur)
+int kleur_omzetten(char *color)
 {
-    if (strcmp(kleur, "rood") == 0)
+    if (strcmp(color, "rood") == 0)
         return VGA_COL_RED;
 
-    else if (strcmp(kleur, "blauw") == 0)
+    else if (strcmp(color, "blauw") == 0)
         return VGA_COL_BLUE;
 
-    else if (strcmp(kleur, "groen") == 0)
+    else if (strcmp(color, "groen") == 0)
         return VGA_COL_GREEN;
 
-    else if (strcmp(kleur, "zwart") == 0)
+    else if (strcmp(color, "zwart") == 0)
         return VGA_COL_BLACK;
 
-    else if (strcmp(kleur, "wit") == 0)
+    else if (strcmp(color, "wit") == 0)
         return VGA_COL_WHITE;
 
     return -1; // Onbekende kleur
@@ -35,7 +35,7 @@ void logic_verwerken(char *command)
 {
     char *token = strtok(command, ",");
 
-    //Vergelijk de eerste token met een verwacht commando en maak er een Enum van.
+//Vergelijk de eerste token met een verwacht commando en maak er een Enum van.
 if (strcmp(token, "lijn") == 0)
     input_data.type = LIJN;
 
@@ -65,39 +65,78 @@ else if (strcmp(token, "cirkel") == 0)
 switch(input_data.type)
 {
     
-    case LIJN:{ //code to draw line 
-        token = strtok(NULL, ","); input_data.x = atoi(token);
-        token = strtok(NULL, ","); input_data.y = atoi(token);
-        token = strtok(NULL, ","); input_data.x2 = atoi(token);
-        token = strtok(NULL, ","); input_data.y2 = atoi(token);
-        token = strtok(NULL, ","); input_data.kleur = kleur_omzetten(token);
-        token = strtok(NULL, ","); input_data.dikte = atoi(token);
+    case LIJN: { //Input vars for line from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x_1 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_1 = atoi(token);
+        token = strtok(NULL, ","); input_data.x_2 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_2 = atoi(token);
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        token = strtok(NULL, ","); input_data.weight = atoi(token);
+        token = strtok(NULL, ","); input_data.reserved_line = atoi(token);
         break; }
         
-    case RECHTHOEK:
-        //code to draw rectangle
-        break;
-    case TEKST:
-        //code to draw text
-        break;
-    case BITMAP:
-        //code to draw bitmap
-        break;
-    case CLEARSCREEN:
-        //code to clear screen
-        break;
-    case WACHT:
-        //code to wait
-        break;
-    case HERHAAL:
-        //code to repeat
-        break;
-    case CIRKEL:
-        //code to draw circle
-        break;
-    case FIGUUR:
-        //code to draw figure
-        break;
+    case RECHTHOEK: {//Input vars for Rectangle from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x = atoi(token);
+        token = strtok(NULL, ","); input_data.y = atoi(token);
+        token = strtok(NULL, ","); input_data.width = atoi(token);
+        token = strtok(NULL, ","); input_data.height = atoi(token);
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        token = strtok(NULL, ","); input_data.filled = atoi(token);
+        token = strtok(NULL, ","); input_data.reserved_rectangle_1 = atoi(token);
+        token = strtok(NULL, ","); input_data.reserved_rectangle_2 = atoi(token);
+        break; }
+
+    case TEKST: {//Input vars for tekst from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x_lup = atoi(token);
+        token = strtok(NULL, ","); input_data.y_lup = atoi(token);
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        token = strtok(NULL, ","); input_data.*text = atoi(token);
+        token = strtok(NULL, ","); input_data.*frontname = atoi(token);
+        token = strtok(NULL, ","); input_data.fontsize = atoi(token);
+        token = strtok(NULL, ","); input_data.fontstyle = atoi(token);
+        token = strtok(NULL, ","); input_data.reserved_text = atoi(token);
+        break; }
+    
+    case BITMAP: {//Input vars for Bitmap from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x_lup = atoi(token);
+        token = strtok(NULL, ","); input_data.y_lup = atoi(token);
+        token = strtok(NULL, ","); input_data.bm_nr = atoi(token);
+        break; }
+
+    case CLEARSCREEN: {//Input vars for Clearscreen from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        break; }
+  
+    case WACHT: {//Input vars for Wait from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.msecs = atoi(token);
+        break; }
+
+    case HERHAAL: {//Input vars for Repeat from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.nr_previous_commands = atoi(token);
+        token = strtok(NULL, ","); input_data.iterations = atoi(token);
+        token = strtok(NULL, ","); input_data.reserved_repeat = atoi(token);
+        break; }
+        
+    case CIRKEL: {//Input vars for circle from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x = atoi(token);
+        token = strtok(NULL, ","); input_data.y = atoi(token);
+        token = strtok(NULL, ","); input_data.radius = atoi(token);
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        token = strtok(NULL, ","); input_data.reserved_circle = atoi(token);
+        break; }
+
+    case FIGUUR: {//Input vars for figure from string to correct datatype in struct
+        token = strtok(NULL, ","); input_data.x_1 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_1 = atoi(token);
+        token = strtok(NULL, ","); input_data.x_2 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_2 = atoi(token);
+        token = strtok(NULL, ","); input_data.x_3 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_4 = atoi(token);       
+        token = strtok(NULL, ","); input_data.x_5 = atoi(token);
+        token = strtok(NULL, ","); input_data.y_5 = atoi(token);    
+        token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
+        break; }
+
     default:
         //error handling for invalid input type
         break;

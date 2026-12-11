@@ -30,51 +30,60 @@ enum input_type
 struct input_vars
 {
     enum input_type type;
+    int color;
 
     // Lijn
-    int x;
-    int y;
-    int x2;
-    int y2;
-    int dikte;
+    int x_1;
+    int y_1;
+    int x_2;
+    int y_2;
+    int weight;
+    int reserved_line;
 
     // Rechthoek
-    int x_lup;
-    int y_lup;
-    int breedte;
-    int hoogte;
-    int gevuld;
+    int x;
+    int y;
+    int width;
+    int height;
+    int filled;
+    int reserved_rectangle_1;
+    int reserved_rectangle_2;
 
     // Tekst
-    int fontnaam;
-    int fontgrootte;
-    int fontstijl;
+    int x_lup;
+    int y_lup;
+    char *text;
+    char *fontname;
+    int fontsize;
+    int fontstyle;
+    int reserved_text;
 
     // Bitmap
-    int nr;
+    int bm_nr;
 
-    // Clearscherm
-    int kleur;
+    // Clearscreen
+    // Gebruikt color (hierboven)
 
-    // Wacht
+    // Wait
     int msecs;
 
-    // Herhaal
-    int aantal;
-    int hoevaak;
+    // Repeat commands
+    int nr_previous_commands;
+    int iterations;
+    int reserved_repeat;
 
     // Cirkel
     int radius;
+    int reserved_circle;
 
     // Figuur
-    int x1;
-    int y1;
-    int x3;
-    int y3;
-    int x4;
-    int y4;
-    int x5;
-    int y5;
+    int x_3;
+    int y_3;
+    int x_4;
+    int y_4;
+    int x_5;
+    int y_5;
+    int reserved_figure;
 };
 
 extern struct input_vars input_data;
