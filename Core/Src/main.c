@@ -20,14 +20,29 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "stm32f4xx_hal_uart.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 #include "../L_Layer/Logic.h"
+#include <string.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+//................................................................................................UART FUNCTIE......................................................
+// void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+//     // Controleer of de interrupt van de juiste UART komt
+//     if (huart->Instance == USART2) {
+//         //boolian aanmaken die 1 word zodra bericht binnen is. daarna if bool = '1';
+//     //strncpy(input.byte_buffer_rx, command, 1023)
+
+
+        
+//     }
+//     HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+// }
+//..........................................................................................................................................................
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -74,7 +89,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-char command[] = "lijn,10,20,100,150,rood,2";
+char command[1023];
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -132,6 +147,10 @@ char command[] = "lijn,10,20,100,150,rood,2";
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+if HAL_UART_RxCpltCallback = '1';
+    strncpy(input.byte_buffer_rx, command, 1023)
+
+
 
 	  if(input.command_execute_flag == TRUE)
 	  {
