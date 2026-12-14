@@ -20,15 +20,33 @@ cirkel, x, y, radius, kleur
 figuur, x1,y1, x2,y2, x3,y3, x4,y4, x5,y5, kleur
 */
 
+#include "main.h"
 #include "stm32f4xx_hal_uart.h"
 #include "usart.h"
-#include <user_interface.h>
+#include "user_interface.h"
 
 char tekst[1024] = {0};
 
 void serial_tekst(void)
 {
-    printf("zeg iets");
-    HAL_UART_Receive_IT(&huart2, &tekst, 1024);
+    printf("zeg iets\n");
+}
 
+void serial_user_input(void)
+{
+    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)tekst, sizeof(tekst));
+    
+    if (status != HAL_OK)
+    {
+        printf("DMA startfout: %d\r\n", (int)status);
+    }
+}
+
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+    if (huart == &huart2)
+    {
+        printf("Received: %.*s\n", Size, tekst);
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)tekst, sizeof(tekst));
+    }
 }

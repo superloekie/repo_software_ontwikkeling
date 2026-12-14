@@ -23,6 +23,7 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "user_interface.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -99,6 +100,7 @@ int main(void)
   MX_TIM2_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+ 
 
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
@@ -120,10 +122,14 @@ int main(void)
   // HAl wants a memory location to store the charachter it receives from the UART
   // We will pass it an array, but we will not use it. We declare our own variable in the interupt handler
   // See stm32f4xx_it.c
-  HAL_UART_Receive_IT(&huart2, input.byte_buffer_rx, BYTE_BUFLEN);
+  //HAL_UART_Receive_IT(&huart2, input.byte_buffer_rx, BYTE_BUFLEN);
 
   // Test to see if the screen reacts to UART
   unsigned char colorTest = TRUE;
+  
+  serial_user_input();
+  serial_tekst();
+
 
   /* USER CODE END 2 */
 
@@ -131,7 +137,10 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if(input.command_execute_flag == TRUE)
+
+  //voor het invullen van de buffer met de ontvangen data van de UART
+   
+  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
 		  printf("yes\n");
