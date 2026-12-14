@@ -20,9 +20,11 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "stm32_ub_vga_screen.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "API_layer.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -99,13 +101,10 @@ int main(void)
   MX_TIM2_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
   UB_VGA_FillScreen(VGA_COL_WHITE);
-  UB_VGA_SetPixel(10,10,10);
-  UB_VGA_SetPixel(0,0,0x00);
-  UB_VGA_SetPixel(319,0,0x00);
 
   int i;
 
@@ -137,10 +136,14 @@ int main(void)
 		  printf("yes\n");
 		  colorTest = ~colorTest; // Toggle screen color
 		  UB_VGA_FillScreen(colorTest);
-
 		  // When finished reset the flag
 		  input.command_execute_flag = FALSE;
 	  }
+
+    ///UB_VGA_FillScreen(VGA_COL_RED);
+    //API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
+    //API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
+    API_draw_rectangle 	(50, 50, 100, 100, VGA_COL_BLACK, 1, 0, 0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

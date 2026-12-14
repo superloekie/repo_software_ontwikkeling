@@ -205,14 +205,15 @@ void SysTick_Handler(void)
 void TIM2_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM2_IRQn 0 */
-
-  /* USER CODE END TIM2_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim2);
-  /* USER CODE BEGIN TIM2_IRQn 1 */
   __HAL_TIM_CLEAR_IT(&htim2, TIM_IT_CC3); // uncomment HAL_TIM_IRQHandler(&htim2); ^^
+
+  TIM1->CR1 &= ~TIM_CR1_CEN;
+  TIM1->DIER &= ~TIM_DMA_UPDATE; // disable DMA request
+  TIM1->CNT = 0; // reset counter
 
   VGA.hsync_cnt++;
   if (VGA.hsync_cnt >= VGA_VSYNC_PERIODE)
+  
   {
     // -----------
     VGA.hsync_cnt = 0;
@@ -228,18 +229,29 @@ void TIM2_IRQHandler(void)
   {
     // after FP start => DMA Transfer
 
+    DMA2->HIFCR = DMA_HIFCR_CTCIF5 | DMA_HIFCR_CHTIF5 | DMA_HIFCR_CTEIF5 |
+                  DMA_HIFCR_CDMEIF5| DMA_HIFCR_CFEIF5;
     // DMA2 init
 	  DMA2_Stream5->CR = VGA.dma2_cr_reg;
+    DMA2_Stream5->NDTR = VGA_DISPLAY_X + 1;
     // set adress
     DMA2_Stream5->M0AR = VGA.start_adr;
+    DMA2_Stream5->CR |= DMA_SxCR_EN; // enable DMA2
     // Timer1 start
-    TIM1->CR1 |= TIM_CR1_CEN; // __HAL_TIM_ENABLE(&htim1); // too slow?
+    //TIM1->CR1 |= TIM_CR1_CEN; // __HAL_TIM_ENABLE(&htim1); // too slow?
     // DMA2 enable
-    __HAL_DMA_ENABLE(&hdma_tim1_up);
+    //__HAL_DMA_ENABLE(&hdma_tim1_up);
+    TIM1->DIER |= TIM_DMA_UPDATE; // enable DMA request
     // Test Adrespointer for high
     if(VGA.hsync_cnt & 0x01)
       VGA.start_adr += (VGA_DISPLAY_X + 1); // inc after Hsync
   }
+
+  return;
+  /* USER CODE END TIM2_IRQn 0 */
+  HAL_TIM_IRQHandler(&htim2);
+  /* USER CODE BEGIN TIM2_IRQn 1 */
+  
   /* USER CODE END TIM2_IRQn 1 */
 }
 
