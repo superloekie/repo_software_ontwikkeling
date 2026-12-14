@@ -25,16 +25,27 @@ figuur, x1,y1, x2,y2, x3,y3, x4,y4, x5,y5, kleur
 #include "usart.h"
 #include "user_interface.h"
 
-char tekst[1024] = {0};
+char invoer_gebruiker[1024] = {0};
 
 void serial_tekst(void)
 {
-    printf("zeg iets\n");
+    printf(
+        "kies van de volgende commando’s en geef daarvan de bijbehorende parameters op:\n"
+        "lijn, x, y, x’, y’, kleur, dikte\n"
+        "rechthoek, x_lup, y_lup, breedte, hoogte, kleur, gevuld (1,0) [als 1: rand (1px) met kleur]\n"
+        "tekst, x, y, kleur, tekst, fontnaam (arial, consolas), fontgrootte (1,2), fontstijl (normaal, vet, cursief)\n"
+        "bitmap, nr, x-lup, y-lup  [tenminste: pijl (in 4 richtingen), smiley (boos, blij)]\n"
+        "clearscherm, kleur\n"
+        "wacht, msecs\n"
+        "herhaal, aantal (laatst uitgevoerde commando’s), hoevaak (herhalen)\n"
+        "cirkel, x, y, radius, kleur\n"
+        "figuur, x1,y1, x2,y2, x3,y3, x4,y4, x5,y5, kleur\n"
+    );
 }
 
 void serial_user_input(void)
 {
-    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)tekst, sizeof(tekst));
+    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)invoer_gebruiker, sizeof(invoer_gebruiker));
     
     if (status != HAL_OK)
     {
@@ -46,7 +57,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
     if (huart == &huart2)
     {
-        printf("Received: %.*s\n", Size, tekst);
-        HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)tekst, sizeof(tekst));
+        printf("Received: %.*s\n", Size, invoer_gebruiker);
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart2, (uint8_t *)invoer_gebruiker, sizeof(invoer_gebruiker));
     }
 }
