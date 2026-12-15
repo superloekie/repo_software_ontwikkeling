@@ -20,6 +20,12 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "stm32f4xx_hal_uart.h"
+#include "tim.h"
+#include "usart.h"
+#include "gpio.h"
+#include "Logic.h"
+#include <string.h>
 #include "stm32_ub_vga_screen.h"
 #include "tim.h"
 #include "usart.h"
@@ -29,6 +35,19 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+//................................................................................................UART FUNCTIE......................................................
+// void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+//     // Controleer of de interrupt van de juiste UART komt
+//     if (huart->Instance == USART2) {
+//         //boolian aanmaken die 1 word zodra bericht binnen is. daarna if bool = '1';
+//     //strncpy(input.byte_buffer_rx, command, 1023)
+
+
+        
+//     }
+//     HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+// }
+//..........................................................................................................................................................
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -75,7 +94,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+char command[1023];
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -130,6 +149,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+if HAL_UART_RxCpltCallback = '1';
+    strncpy(input.byte_buffer_rx, command, 1023)
+
+
+
 	  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
@@ -147,6 +171,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    logic_verwerken(command);
   }
   /* USER CODE END 3 */
 }
