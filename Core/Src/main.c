@@ -32,6 +32,15 @@
 #include "gpio.h"
 #include "API_layer.h"
 
+
+
+
+
+
+
+
+#include "user_interface.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -138,10 +147,13 @@ char command[1023];
   // HAl wants a memory location to store the charachter it receives from the UART
   // We will pass it an array, but we will not use it. We declare our own variable in the interupt handler
   // See stm32f4xx_it.c
-  HAL_UART_Receive_IT(&huart2, input.byte_buffer_rx, BYTE_BUFLEN);
+  //HAL_UART_Receive_IT(&huart2, input.byte_buffer_rx, BYTE_BUFLEN);
 
   // Test to see if the screen reacts to UART
   unsigned char colorTest = TRUE;
+  
+  serial_user_input();
+  serial_tekst();
 
   /* USER CODE END 2 */
 
@@ -149,11 +161,12 @@ char command[1023];
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+  //voor het invullen van de buffer met de ontvangen data van de UART
+   
+  if(input.command_execute_flag == TRUE)
 if HAL_UART_RxCpltCallback = '1';
     strncpy(input.byte_buffer_rx, command, 1023)
-
-
-
 	  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
