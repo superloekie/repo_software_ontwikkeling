@@ -71,7 +71,7 @@ switch(input_data.type)
         token = strtok(NULL, ","); input_data.x_2 = atoi(token);
         token = strtok(NULL, ","); input_data.y_2 = atoi(token);
         token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
-        token = strtok(NULL, ","); input_data.weight = atoi(token);
+        token = strtok(NULL, "/n"); input_data.weight = atoi(token);
         token = strtok(NULL, ","); input_data.reserved_line = atoi(token);
         break; }
         
@@ -90,8 +90,8 @@ switch(input_data.type)
         token = strtok(NULL, ","); input_data.x_lup = atoi(token);
         token = strtok(NULL, ","); input_data.y_lup = atoi(token);
         token = strtok(NULL, ","); input_data.color = kleur_omzetten(token);
-        token = strtok(NULL, ","); input_data.*text = atoi(token);
-        token = strtok(NULL, ","); input_data.*frontname = atoi(token);
+    //    token = strtok(NULL, ","); input_data.*text = atoi(token);
+    //    token = strtok(NULL, ","); input_data.*frontname = atoi(token);
         token = strtok(NULL, ","); input_data.fontsize = atoi(token);
         token = strtok(NULL, ","); input_data.fontstyle = atoi(token);
         token = strtok(NULL, ","); input_data.reserved_text = atoi(token);

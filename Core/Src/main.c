@@ -31,14 +31,6 @@
 #include "usart.h"
 #include "gpio.h"
 #include "API_layer.h"
-
-
-
-
-
-
-
-
 #include "user_interface.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -103,7 +95,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-char command[1023];
+char command[1024];
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -161,12 +153,10 @@ char command[1023];
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
+    strcpy(command, invoer_gebruiker);// Get user input from UART
+    logic_verwerken(command);
+    API_main(input_data);
   //voor het invullen van de buffer met de ontvangen data van de UART
-   
-  if(input.command_execute_flag == TRUE)
-if HAL_UART_RxCpltCallback = '1';
-    strncpy(input.byte_buffer_rx, command, 1023)
 	  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
@@ -180,11 +170,11 @@ if HAL_UART_RxCpltCallback = '1';
     ///UB_VGA_FillScreen(VGA_COL_RED);
     //API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
     //API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
-    API_draw_rectangle 	(50, 50, 100, 100, VGA_COL_BLACK, 1, 0, 0);
+   
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    logic_verwerken(command);
+  
   }
   /* USER CODE END 3 */
 }

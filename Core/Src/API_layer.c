@@ -11,13 +11,14 @@ Beschrijving:
 //user includes
 #include "API_layer.h"
 #include <stdlib.h>
+#include "Logic.h"
 //Define statements
 
 //global variables
 
 //functions
 // Verplichte functies (moet aanwezig zijn in de API):
-int API_draw_text 	    (int x_lup, int y_lup, int color, char *text, char *fontname, int fontsize, int fontstyle, int reserved) // fontsize:1 small, 2 big
+int API_draw_text 	    (int x_lup, int y_lup, int color, char *text, char *fontname, int fontsize, int fontstyle, int reserved_text) // fontsize:1 small, 2 big
 {
     return 0;
 }
@@ -29,9 +30,9 @@ int API_draw_text 	    (int x_lup, int y_lup, int color, char *text, char *fontn
 // Voor het creëren van deze functie heb ik gebruik gemaakt van de volgende bron: NoBS code: Bresenham's Line Algorithm Explained Step by Step (13 september 2024)  
 // De link voor deze video is: https://youtu.be/CceepU1vIKo?si=rTzGgzhQHO9J5JWD
 int API_draw_line(int x_1, int y_1, int x_2, int y_2,
-                  int color, int weight, int reserved)
+                  int color, int weight, int reserved_line)
 {
-    (void)reserved;  // momenteel niet gebruikt
+    (void)reserved_line;  // momenteel niet gebruikt
 
     // Bepalen afstand tussen x en y coördinaten en de richting van de lijn
     int dx = abs(x_2 - x_1);
@@ -84,11 +85,11 @@ int API_draw_line(int x_1, int y_1, int x_2, int y_2,
 }
 
 
-int API_draw_rectangle 	(int x, int y, int width, int height, int color, int filled, int reserved, int reserved2) // e.g.: weight, bordercolor
+int API_draw_rectangle 	(int x, int y, int width, int height, int color, int filled, int reserved_rectangle_1, int reserved_rectangle_2) // e.g.: weight, bordercolor
 {
     // Geschreven met uitgangspunt dat de x en y linksboven van de rechthoek zijn, en dat de breedte en hoogte positief zijn.
-    (void)reserved;  // momenteel niet gebruikt
-    (void)reserved2;  // momenteel niet gebruikt
+    (void)reserved_rectangle_1;  // momenteel niet gebruikt
+    (void)reserved_rectangle_2;  // momenteel niet gebruikt
 
     // berkenenen eindcoordinaat van de rechthoek
     int start_x = x;
@@ -142,7 +143,7 @@ int API_wait	     	(int msecs)
 {
     return 0;
 }
-int API_repeat_commands	(int nr_previous_commands, int iterations, int reserved)
+int API_repeat_commands	(int nr_previous_commands, int iterations, int reserved_repeat)
 {
     return 0;
 }  
@@ -151,7 +152,7 @@ int API_repeat_commands	(int nr_previous_commands, int iterations, int reserved)
 //  Het algoritme gebruikt een beslissingsparameter om te bepalen welke pixels het dichtst bij de theoretische cirkel liggen en activeert die pixels om een visueel representatieve cirkel te creëren.
 //  Ik heb voor het maken van deze cirkel de volgende bron gebruikt: NoBS code: The Midpoint Circle Algorithm Explained Step by Step (13 september 2024)
 //  De link voor deze video is: https://youtu.be/hpiILbMkF9w?si=7fz7CXO7fgaEfPGb
-int API_draw_circle(int x, int y, int radius, int color, int filled)
+int API_draw_circle(int x, int y, int radius, int color, int reserved_circle)
 {   
     // Enkel stip zetten als de radius kleiner is dan 0, return -1
     if (radius < 0) {
@@ -166,7 +167,7 @@ int API_draw_circle(int x, int y, int radius, int color, int filled)
 
     while (x_border <= y_border) {
         // check op filled parameter, als deze groter is dan 0, dan wordt de cirkel gevuld
-        if (filled > 0) {
+        if (reserved_circle > 0) {
             // Vul de twee verticale stroken die bij deze stap horen.
             for (int i = -y_border; i <= y_border; i++) {
                 UB_VGA_SetPixel(x + x_border, y + i, color);
@@ -207,9 +208,58 @@ int API_draw_circle(int x, int y, int radius, int color, int filled)
     return 0;
 }
 
-int API_draw_figure 	(int x_1, int y_1, int x_2, int y_2, int x_3, int y_3, int x_4, int y_4, int x_5, int y_5, int color, int reserved)
+int API_draw_figure 	(int x_1, int y_1, int x_2, int y_2, int x_3, int y_3, int x_4, int y_4, int x_5, int y_5, int color, int reserved_figure)
 {
     return 0;
 }
 
 //main function
+
+int API_main(struct input_vars input_data)
+{
+    switch(input_data.type)
+{
+    
+    case LIJN: { //Input vars for line from string to correct datatype in struct
+        API_draw_line(input_data.x_1, input_data.y_1, input_data.x_2, input_data.y_2, input_data.color, input_data.weight, input_data.reserved_line);
+        break; }
+        
+    case RECHTHOEK: {//Input vars for Rectangle from string to correct datatype in struct
+        API_draw_rectangle(input_data.x, input_data.y, input_data.width, input_data.height, input_data.color, input_data.filled, input_data.reserved_rectangle_1, input_data.reserved_rectangle_2);
+        break; }
+
+    case TEKST: {//Input vars for tekst from string to correct datatype in struct
+        API_draw_text(input_data.x_lup, input_data.y_lup, input_data.color, input_data.text, input_data.fontname, input_data.fontsize, input_data.fontstyle, input_data.reserved_text);
+        break; }
+    
+    case BITMAP: {//Input vars for Bitmap from string to correct datatype in struct
+        API_draw_bitmap(input_data.x_lup, input_data.y_lup, input_data.bm_nr);
+        break; }
+
+    case CLEARSCREEN: {//Input vars for Clearscreen from string to correct datatype in struct
+        API_clearscreen(input_data.color);
+        break; }
+  
+    case WACHT: {//Input vars for Wait from string to correct datatype in struct
+        API_wait(input_data.msecs);
+        break; }
+
+    case HERHAAL: {//Input vars for Repeat from string to correct datatype in struct
+        API_repeat_commands(input_data.nr_previous_commands, input_data.iterations, input_data.reserved_repeat);
+        break; }
+        
+    case CIRKEL: {//Input vars for circle from string to correct datatype in struct
+        API_draw_circle(input_data.x, input_data.y, input_data.radius, input_data.color, input_data.reserved_circle);
+        break; }
+
+    case FIGUUR: {//Input vars for figure from string to correct datatype in struct
+        API_draw_figure(input_data.x_1, input_data.y_1, input_data.x_2, input_data.y_2, input_data.x_3, input_data.y_3, input_data.x_4, input_data.y_4, input_data.x_5, input_data.y_5,
+                            input_data.color, input_data.reserved_figure);
+        break; }
+
+    default:
+        //error handling for invalid input type
+        break;
+}
+return 0;
+}

@@ -9,6 +9,8 @@
 // input_data.y1 = 150;
 // input_data.kleur = RED;
 // input_data.dikte = 2;
+#ifndef LOGIC_H
+#define LOGIC_H
 
 void logic_verwerken(char *command);
 
@@ -87,3 +89,5 @@ struct input_vars
 };
 
 extern struct input_vars input_data;
+
+#endif /* LOGIC_H */
