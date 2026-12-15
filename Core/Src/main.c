@@ -23,6 +23,14 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+
+
+
+
+
+
+
+
 #include "user_interface.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -126,6 +134,13 @@ int main(void)
 
   // Test to see if the screen reacts to UART
   unsigned char colorTest = TRUE;
+  
+  
+  
+  
+  
+  
+  
   
   serial_user_input();
   serial_tekst();
