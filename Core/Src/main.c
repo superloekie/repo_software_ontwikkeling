@@ -20,9 +20,17 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "stm32f4xx_hal_uart.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "Logic.h"
+#include <string.h>
+#include "stm32_ub_vga_screen.h"
+#include "tim.h"
+#include "usart.h"
+#include "gpio.h"
+#include "API_layer.h"
 
 
 
@@ -36,6 +44,19 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+//................................................................................................UART FUNCTIE......................................................
+// void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
+//     // Controleer of de interrupt van de juiste UART komt
+//     if (huart->Instance == USART2) {
+//         //boolian aanmaken die 1 word zodra bericht binnen is. daarna if bool = '1';
+//     //strncpy(input.byte_buffer_rx, command, 1023)
+
+
+        
+//     }
+//     HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+// }
+//..........................................................................................................................................................
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -82,7 +103,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+char command[1023];
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -108,14 +129,10 @@ int main(void)
   MX_TIM2_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
- 
-
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
   UB_VGA_FillScreen(VGA_COL_WHITE);
-  UB_VGA_SetPixel(10,10,10);
-  UB_VGA_SetPixel(0,0,0x00);
-  UB_VGA_SetPixel(319,0,0x00);
 
   int i;
 
@@ -135,16 +152,8 @@ int main(void)
   // Test to see if the screen reacts to UART
   unsigned char colorTest = TRUE;
   
-  
-  
-  
-  
-  
-  
-  
   serial_user_input();
   serial_tekst();
-
 
   /* USER CODE END 2 */
 
@@ -156,18 +165,26 @@ int main(void)
   //voor het invullen van de buffer met de ontvangen data van de UART
    
   if(input.command_execute_flag == TRUE)
+if HAL_UART_RxCpltCallback = '1';
+    strncpy(input.byte_buffer_rx, command, 1023)
+	  if(input.command_execute_flag == TRUE)
 	  {
 		  // Do some stuff
 		  printf("yes\n");
 		  colorTest = ~colorTest; // Toggle screen color
 		  UB_VGA_FillScreen(colorTest);
-
 		  // When finished reset the flag
 		  input.command_execute_flag = FALSE;
 	  }
+
+    ///UB_VGA_FillScreen(VGA_COL_RED);
+    //API_draw_line(50, 200, 200, 10, VGA_COL_BLACK, 5, 0);
+    //API_draw_circle(100, 100, 40, VGA_COL_BLACK, 0);
+    API_draw_rectangle 	(50, 50, 100, 100, VGA_COL_BLACK, 1, 0, 0);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    logic_verwerken(command);
   }
   /* USER CODE END 3 */
 }
